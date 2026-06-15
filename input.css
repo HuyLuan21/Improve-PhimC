@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --color-violet-300: #fda4af; /* rose-300 */
+  --color-violet-400: #fb7185; /* rose-400 */
+  --color-violet-500: #f43f5e; /* rose-500 */
+  --color-violet-600: #e11d48; /* rose-600 */
+  --color-violet-700: #be123c; /* rose-700 */
+
+  --color-indigo-400: #fb7185; /* rose-400 */
+  --color-indigo-500: #f43f5e; /* rose-500 */
+  --color-indigo-600: #e11d48; /* rose-600 */
+  --color-indigo-700: #be123c; /* rose-700 */
+}
+
+/* Apply custom fonts to document body and headings */
+body {
+  font-family: 'Inter', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f43f5e;
+}
+
+/* Active Nav Links styling */
+.nav-item.active a {
+  color: #fb7185 !important; /* rose-400 */
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+/* Active Episode Button Highlight */
+.episode-btn.active {
+  opacity: 1 !important;
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.35) !important;
+}
+
+/* Watched Episode Indicator - Semi-transparent style */
+.episode-btn.watched {
+  opacity: 0.45;
+}
+
+/* Mobile Nav Menu visibility toggle */
+@media (max-width: 767px) {
+  .nav-links.mobile-active {
+    display: flex !important;
+  }
+}

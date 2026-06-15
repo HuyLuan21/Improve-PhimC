@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+
+    <title>NGUONC Cinema - Xem Phim</title>
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-zinc-950 text-slate-100 min-h-screen font-sans">
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 left-5 z-[9999] flex flex-col gap-2"
+    ></div>
+
+    <!-- Header Navigation -->
+    <header
+      class="sticky top-0 z-50 bg-zinc-950/70 backdrop-blur-md border-b border-white/5 h-[72px] transition-all duration-300"
+    >
+      <div
+        class="container mx-auto px-4 md:px-8 flex items-center justify-between h-full"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-xl font-extrabold text-white hover:opacity-90 transition-opacity flex-shrink-0"
+          id="logo-btn"
+        >
+          <i
+            class="fa-solid fa-play p-2.5 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-full shadow-lg shadow-violet-500/30 text-xs"
+          ></i>
+          <span
+            >NGUONC
+            <span
+              class="bg-gradient-to-r from-violet-400 to-indigo-500 bg-clip-text text-transparent"
+              >CINEMA</span
+            ></span
+          >
+        </a>
+
+        <!-- Search Bar -->
+        <div class="relative flex-grow max-w-[240px] md:max-w-[320px] mx-4">
+          <input
+            type="text"
+            id="search-input"
+            class="w-full bg-white/5 focus:bg-white/8 hover:bg-white/8 text-white placeholder-slate-500 pl-10 pr-4 py-2 text-sm rounded-full border border-white/10 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500 transition-all"
+            placeholder="Tìm kiếm tên phim..."
+          />
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
+          ></i>
+        </div>
+
+        <!-- Desktop Nav Menu -->
+        <nav class="relative">
+          <ul
+            class="nav-links flex flex-col md:flex-row items-stretch md:items-center gap-1 bg-zinc-900 md:bg-transparent border border-white/5 md:border-none p-4 md:p-0 rounded-2xl md:rounded-none absolute md:static top-[72px] left-4 right-4 z-40 hidden md:flex transition-all shadow-2xl md:shadow-none"
+          >
+            <li class="nav-item group relative" data-tab="phim-moi">
+              <a
+                href="index.html"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <i class="fa-solid fa-fire"></i> Phim Mới
+              </a>
+            </li>
+            <li class="nav-item group relative" data-tab="phim-le">
+              <a
+                href="category.html?tab=phim-le"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <i class="fa-solid fa-film"></i> Phim Lẻ
+              </a>
+            </li>
+            <li class="nav-item group relative" data-tab="phim-bo">
+              <a
+                href="category.html?tab=phim-bo"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <i class="fa-solid fa-tv"></i> Phim Bộ
+              </a>
+            </li>
+
+            <!-- Thể Loại Dropdown -->
+            <li class="nav-item group relative dropdown">
+              <span
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+              >
+                <i class="fa-solid fa-masks-theater"></i> Thể Loại
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+              <div
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-[380px] p-3 bg-zinc-900 border border-white/5 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-2xl z-50 grid grid-cols-3 gap-1"
+                id="genre-menu"
+              >
+                <a
+                  href="category.html?genre=hanh-dong"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hành Động</a
+                >
+                <a
+                  href="category.html?genre=co-trang"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Cổ Trang</a
+                >
+                <a
+                  href="category.html?genre=vien-tuong"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Viễn Tưởng</a
+                >
+                <a
+                  href="category.html?genre=kinh-di"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Kinh Dị</a
+                >
+                <a
+                  href="category.html?genre=hai-huoc"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hài Hước</a
+                >
+                <a
+                  href="category.html?genre=hinh-su"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hình Sự</a
+                >
+                <a
+                  href="category.html?genre=tinh-cam"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Tình Cảm</a
+                >
+                <a
+                  href="category.html?genre=tam-ly"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Tâm Lý</a
+                >
+                <a
+                  href="category.html?genre=phieu-luu"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Phiêu Lưu</a
+                >
+                <a
+                  href="category.html?genre=vo-thuat"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Võ Thuật</a
+                >
+                <a
+                  href="category.html?genre=hoat-hinh"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hoạt Hình</a
+                >
+                <a
+                  href="category.html?genre=khoa-hoc"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Khoa Học</a
+                >
+              </div>
+            </li>
+
+            <!-- Quốc Gia Dropdown -->
+            <li class="nav-item group relative dropdown">
+              <span
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+              >
+                <i class="fa-solid fa-earth-asia"></i> Quốc Gia
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+              <div
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-64 p-3 bg-zinc-900 border border-white/5 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-2xl z-50 grid grid-cols-2 gap-1"
+                id="country-menu"
+              >
+                <a
+                  href="category.html?country=trung-quoc"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Trung Quốc</a
+                >
+                <a
+                  href="category.html?country=han-quoc"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hàn Quốc</a
+                >
+                <a
+                  href="category.html?country=au-my"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Âu Mỹ</a
+                >
+                <a
+                  href="category.html?country=nhat-ban"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Nhật Bản</a
+                >
+                <a
+                  href="category.html?country=thai-lan"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Thái Lan</a
+                >
+                <a
+                  href="category.html?country=viet-nam"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Việt Nam</a
+                >
+                <a
+                  href="category.html?country=hong-kong"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Hồng Kông</a
+                >
+                <a
+                  href="category.html?country=dai-loan"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >Đài Loan</a
+                >
+              </div>
+            </li>
+
+            <!-- Năm Dropdown -->
+            <li class="nav-item group relative dropdown">
+              <span
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+              >
+                <i class="fa-regular fa-calendar-days"></i> Năm
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+              <div
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-64 p-3 bg-zinc-900 border border-white/5 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-2xl z-50 grid grid-cols-2 gap-1"
+                id="year-menu"
+              >
+                <a
+                  href="category.html?year=2026"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2026</a
+                >
+                <a
+                  href="category.html?year=2025"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2025</a
+                >
+                <a
+                  href="category.html?year=2024"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2024</a
+                >
+                <a
+                  href="category.html?year=2023"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2023</a
+                >
+                <a
+                  href="category.html?year=2022"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2022</a
+                >
+                <a
+                  href="category.html?year=2021"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2021</a
+                >
+                <a
+                  href="category.html?year=2020"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2020</a
+                >
+                <a
+                  href="category.html?year=2019"
+                  class="px-2.5 py-1.5 text-xs font-semibold text-slate-400 hover:text-violet-400 hover:bg-violet-500/10 rounded-lg transition-all truncate"
+                  >2019</a
+                >
+              </div>
+            </li>
+
+            <!-- Thư Viện Cá Nhân -->
+            <li class="nav-item group relative" data-tab="favorites">
+              <a
+                href="favorites.html"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <i class="fa-solid fa-bookmark"></i> Tủ Phim
+              </a>
+            </li>
+            <li class="nav-item group relative" data-tab="history">
+              <a
+                href="history.html"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <i class="fa-solid fa-clock-rotate-left"></i> Lịch Sử
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          class="md:hidden text-white hover:text-slate-300 text-xl cursor-pointer ml-3"
+          id="mobile-toggle"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Space -->
+    <main class="container mx-auto px-4 md:px-8 py-6 space-y-6">
+      <!-- Breadcrumbs / Back Link -->
+      <div>
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 font-semibold transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+        </a>
+      </div>
+
+      <!-- Main Player Area -->
+      <div
+        class="video-player-wrapper relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl"
+      >
+        <!-- Placeholder state -->
+        <div
+          class="video-player-placeholder absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-zinc-900"
+          id="player-placeholder"
+        >
+          <i
+            class="fa-regular fa-circle-play text-6xl mb-4 text-violet-500 animate-pulse"
+          ></i>
+          <h3 class="text-xl font-bold text-white mb-2">Sẵn Sàng Phát Sóng</h3>
+          <p class="text-sm text-slate-400 max-w-sm">
+            Chọn một tập phim ở danh sách bên dưới để bắt đầu trải nghiệm điện
+            ảnh của bạn.
+          </p>
+        </div>
+        <!-- Iframe Embed -->
+        <iframe
+          class="video-player-iframe absolute inset-0 w-full h-full border-none"
+          id="player-iframe"
+          style="display: none"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Actions Control Bar -->
+      <div
+        class="flex items-center justify-between p-4 bg-zinc-900/40 rounded-xl border border-white/5 backdrop-blur-md"
+      >
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider"
+          ><i class="fa-solid fa-window-restore mr-1.5"></i> Trình phát chính
+          (Iframe)</span
+        >
+
+        <div class="flex items-center gap-2">
+          <!-- Bookmark Button -->
+          <button
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+            id="drawer-favorite-toggle"
+          >
+            <i class="fa-regular fa-bookmark"></i> Lưu phim
+          </button>
+          <!-- Share Button -->
+          <button
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+            id="drawer-share-btn"
+          >
+            <i class="fa-solid fa-share-nodes"></i> Chia sẻ
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume playback banner -->
+      <div
+        class="resume-banner flex items-center justify-between p-4 bg-violet-500/10 border border-violet-500/25 rounded-xl text-sm"
+        id="resume-banner"
+        style="display: none"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            class="fa-solid fa-clock-rotate-left text-violet-400 text-base"
+          ></i>
+          <span id="resume-banner-text" class="text-slate-200"
+            >Bạn đã xem phim này trước đó.</span
+          >
+        </div>
+        <button
+          class="resume-btn px-4 py-1.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-lg text-xs transition-all cursor-pointer"
+          id="resume-banner-btn"
+        >
+          Xem Tiếp
+        </button>
+      </div>
+
+      <!-- EPISODES SECTION (Horizontal wrap layout) -->
+      <div
+        class="p-6 bg-zinc-900/40 rounded-xl border border-white/5 backdrop-blur-md space-y-4"
+      >
+        <!-- Server Selection -->
+        <div
+          class="flex flex-wrap items-center gap-4 border-b border-white/5 pb-4"
+          id="server-selector-container"
+          style="display: none"
+        >
+          <span
+            class="text-xs font-bold text-slate-400 uppercase tracking-wider"
+            >Chọn máy chủ:</span
+          >
+          <div class="flex flex-wrap gap-2" id="server-tabs">
+            <!-- Server tabs go here -->
+          </div>
+        </div>
+
+        <!-- Episode Grid -->
+        <div class="space-y-3">
+          <span
+            class="text-xs font-bold text-slate-400 uppercase tracking-wider block"
+            id="episodes-count-label"
+            >Danh Sách Tập Phim</span
+          >
+          <div
+            class="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-2 max-h-60 overflow-y-auto pr-1"
+            id="episodes-grid"
+          >
+            <!-- Episode buttons go here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVIE INFO SECTION (Poster left, Details & Description right) -->
+      <div
+        class="p-6 bg-zinc-900/40 rounded-xl border border-white/5 backdrop-blur-md"
+      >
+        <div class="flex flex-col md:flex-row gap-6">
+          <!-- Poster -->
+          <img
+            class="w-44 h-64 object-cover rounded-lg border border-white/10 shadow-lg flex-shrink-0"
+            id="drawer-poster"
+            src=""
+            alt="Poster"
+          />
+
+          <!-- Right side details & description -->
+          <div class="flex-grow space-y-4">
+            <div>
+              <h1
+                class="text-3xl font-extrabold text-white tracking-tight"
+                id="drawer-movie-name"
+              >
+                -
+              </h1>
+              <p
+                class="text-lg text-slate-400 font-medium"
+                id="drawer-movie-original-name"
+              >
+                -
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="drawer-badges">
+              <!-- Badges go here -->
+            </div>
+
+            <!-- Metadata grid -->
+            <div
+              class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 text-sm text-slate-300 pt-3 border-t border-white/5"
+            >
+              <div>
+                <strong>Đạo diễn:</strong>
+                <span id="drawer-director" class="text-slate-400">-</span>
+              </div>
+              <div>
+                <strong>Năm phát hành:</strong>
+                <span id="drawer-year" class="text-slate-400">-</span>
+              </div>
+              <div>
+                <strong>Thời lượng:</strong>
+                <span id="drawer-time" class="text-slate-400">-</span>
+              </div>
+              <div>
+                <strong>Quốc gia:</strong>
+                <span id="drawer-country" class="text-slate-400">-</span>
+              </div>
+              <div class="col-span-2">
+                <strong>Thể loại:</strong>
+                <span id="drawer-genres" class="text-slate-400">-</span>
+              </div>
+              <div class="col-span-2 md:col-span-3">
+                <strong>Diễn viên:</strong>
+                <span id="drawer-casts" class="text-slate-400">-</span>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-2 pt-3 border-t border-white/5">
+              <h3 class="text-base font-bold text-white">Tóm tắt nội dung</h3>
+              <p
+                class="text-sm text-slate-300 leading-relaxed text-justify"
+                id="drawer-description"
+              >
+                Nội dung phim đang được cập nhật...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="watch.js"></script>
+  </body>
+</html>

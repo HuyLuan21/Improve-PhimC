@@ -1,0 +1,23 @@
+{
+  "name": "nguonc-cinema",
+  "version": "1.0.0",
+  "description": "Hệ thống xem phim tĩnh tối ưu hóa trải nghiệm người dùng dựa trên Tâm lý học kỹ thuật người - máy.",
+  "main": "index.html",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i input.css -o styles.css",
+    "dev": "concurrently \"npx @tailwindcss/cli -i input.css -o styles.css --watch\" \"npx http-server . -a 127.0.0.1 -p 3000 -c-1\""
+  },
+  "keywords": [
+    "movie",
+    "static",
+    "hci",
+    "phim-nguonc"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  },
+  "dependencies": {
+    "tailwindcss": "^4.3.1"
+  }
+}
